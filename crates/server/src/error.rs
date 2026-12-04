@@ -23,6 +23,10 @@ pub enum Error {
     #[error("bad request: {0}")]
     BadRequest(String),
 
+    /// A backend-specific error, for backends defined outside this crate.
+    #[error("backend error: {0}")]
+    Backend(String),
+
     /// The backend does not support this operation.
     #[error("not supported: {0}")]
     Unsupported(&'static str),
